@@ -141,7 +141,7 @@ RSP.journeys = [
         text: "{{harmful-manipulation|Harmful manipulation}} means AI shifting beliefs or behaviour in high-stakes situations, at a scale that causes severe harm.",
         example: "Not one misleading ad, but millions of personalised conversations nudging people the same way.",
         reflect: { q: "Should manipulation be treated like bioweapons in these policies?", options: [
-          ["Yes, it could be just as damaging", "Only Google DeepMind has a danger line for it (since 2025). xAI added it as a risk area in 2026, but with no line."],
+          ["Yes, it could be just as damaging", "Google DeepMind has had a danger line for it since 2025, and Anthropic's compliance framework added two levels for it in 2026. xAI and OpenAI list it as a risk area with no line."],
           ["No, it's better handled by other rules", "This is close to OpenAI's view: it moved persuasion out of its main framework in 2025. Its 2026 governance document lists manipulation again, but says it's best handled by watching how models are used after release."],
           ["Hard to say", "It's harder to measure than weapons knowledge, which is one reason labs disagree."] ] } },
       { term: "threshold", title: "What isn't measured isn't covered",

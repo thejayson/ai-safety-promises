@@ -72,7 +72,7 @@ Each lab has `versions: [{v, date, url, changes: [[direction, dimensionId, text]
 
 | Lab | Current version | Note |
 |---|---|---|
-| Anthropic | Responsible Scaling Policy 3.4 (8 Jul 2026) | |
+| Anthropic | Responsible Scaling Policy 3.4 (8 Jul 2026), plus the companion Frontier Compliance Framework v2 (24 Jul 2026) | the RSP stays the main policy |
 | OpenAI | Preparedness Framework 2 (15 Apr 2025), plus the companion Frontier Governance Framework (28 May 2026) | both current; the Preparedness Framework stays the main policy |
 | Google DeepMind | Frontier Safety Framework 3.1 (17 Apr 2026) | newer than the 2.0 link we started from |
 | Meta | Superintelligence Scaling Framework 2.1 (2 Oct 2026) | renamed from Advanced AI Scaling Framework v2 |
@@ -88,7 +88,7 @@ A weekly scheduled task checks each lab's policy page for a new version. When it
 
 | Lab | Where new versions appear |
 |---|---|
-| Anthropic | anthropic.com/responsible-scaling-policy (PDFs on assets.claude.com) |
+| Anthropic | anthropic.com/responsible-scaling-policy (PDFs on assets.claude.com); Frontier Compliance Framework on trust.anthropic.com (a JavaScript portal: open it in a browser and use "View") |
 | OpenAI | openai.com/safety (Preparedness Framework and Frontier Governance Framework PDFs on cdn.openai.com) |
 | Google DeepMind | deepmind.google/discover/blog and the Frontier Safety Framework page |
 | Meta | ai.meta.com and research.meta.ai |
