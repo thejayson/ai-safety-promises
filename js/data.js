@@ -22,7 +22,9 @@
 */
 window.RSP = window.RSP || {};
 
-RSP.reviewed = "2026-12-05";
+RSP.reviewed = "2026-12-11";
+// Quotes from a lab's companion document carry its source as a 4th element: { doc, url }.
+const FGF = { doc: "OpenAI Frontier Governance Framework", url: "https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf" };
 RSP.status = "draft"; // set to "checked" once a second person has verified every cell against its source
 
 RSP.scores = {
@@ -156,9 +158,9 @@ RSP.labs = [
   {
     id: "openai", name: "OpenAI", policy: "Preparedness Framework", version: "2", date: "2025-04-15",
     url: "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf",
-    gist: "The clearest danger lines and the only plain halt commitment: three tracked risk areas, each with High and Critical levels. Weaker on outside accountability: an internal group advises, leadership decides, and outside input is optional.",
+    gist: "The clearest danger lines and the only plain halt commitment: three tracked risk areas, each with High and Critical levels, plus a 2026 companion document that adds manipulation and loss of control. Weaker on outside accountability: an internal group advises, leadership decides, and outside input is optional.",
     cells: {
-      "risk-coverage": [2, "Tracks biological and chemical risks, cybersecurity, and AI self-improvement. Five research categories (long-range autonomy, {{sandbagging}}, autonomous replication, undermining safeguards, nuclear) are studied but have no binding thresholds. Persuasion was dropped in v2.", "Going forward we will handle risks related to persuasion outside the Preparedness Framework"],
+      "risk-coverage": [3, "The Preparedness Framework tracks biological and chemical risks, cybersecurity, and AI self-improvement, and studies five research areas (including {{sandbagging}} and nuclear) without binding thresholds. It dropped persuasion in v2, but the companion Frontier Governance Framework (May 2026) names harmful manipulation and loss of control as risk categories. Both are still exploratory, and manipulation has no danger levels yet.", "document our current technical and organizational processes for systemic risk assessment and mitigation across key risk categories, including cybersecurity, CBRN (chemical, biological, radiological, and nuclear), harmful manipulation, and loss of control risks.", FGF],
       "threshold-clarity": [3, "Every tracked category has a High and a Critical level in plain words, plus five public criteria for what gets tracked.", "We track capabilities that create risks meeting five criteria – they are plausible, measurable, severe, net new, and instantaneous or irremediable."],
       "early-warning": [2, "Automated 'scalable evaluations' have indicative thresholds that trigger deeper testing, and the safety group can order deep dives when a model may be nearing Critical.", "may possess or may be nearing critical capability thresholds"],
       "deployment-safeguards": [2, "Safeguards must 'sufficiently minimize' risk, argued through robustness, usage monitoring or trusted access. The example safeguards are explicitly illustrative.", "The safeguards should not be construed as a definitive or comprehensive list of the safeguards we will or could apply to a given launch."],
@@ -172,11 +174,15 @@ RSP.labs = [
       "competitor-clause": [3, "May lower safeguards if a rival releases without them, but only after rigorously confirming it, saying so publicly, judging overall risk won't meaningfully rise, and staying more protective than the rival.", "we keep our safeguards at a level more protective than the other AI developer"],
       "decision-makers": [2, "The Safety Advisory Group recommends; the CEO or a delegate decides; a Board committee can reverse decisions. But leadership appoints the group and can decide without it.", "OpenAI Leadership can also make decisions without the SAG’s participation"],
       "external-review": [1, "The safety group may ask independent experts for opinions on the evidence. No outside review of decisions or compliance.", "The SAG may opt to get independent expert opinion on the evidence being produced to SAG."],
-      "public-reporting": [2, "For major launches, publishes the scope of testing, results per category and the reasoning for the release decision (usually in {{system-card|system cards}}). May be redacted or summarised.", "our reasoning for the deployment decision"],
+      "public-reporting": [2, "For major launches, publishes the scope of testing, results per category and the reasoning for the release decision (usually in {{system-card|system cards}}). May be redacted or summarised. Since 2026 it also decides at least every six months whether its most capable models' reports need updating (Frontier Governance Framework).", "our reasoning for the deployment decision"],
       "whistleblowing": [2, "Any employee can raise concerns through a Raising Concerns Policy, and reports are investigated. The framework doesn't cover anonymity or retaliation.", "Any employee can raise concerns about potential violations of this policy"],
-      "change-process": [2, "Changes go through the Safety Advisory Group and leadership, with a review at least yearly. No board approval step or advance publication.", "We will review and potentially update the Preparedness Framework for continued sufficiency at least once a year."]
+      "change-process": [2, "Preparedness Framework changes go through the Safety Advisory Group and leadership, with a review at least yearly. No board approval step or advance publication. Its companion Frontier Governance Framework goes a little further: material changes are shown to a board committee and logged publicly within 30 days, after they take effect.", "We will review and potentially update the Preparedness Framework for continued sufficiency at least once a year."]
     },
     versions: [
+      { v: "Frontier Governance Framework (companion)", date: "2026-05-28", url: FGF.url, changes: [
+        ["new", "risk-coverage", "A companion document for California's and the EU's new AI rules. It names harmful manipulation and loss of control as risk categories, with tiers for loss of control (mostly exploratory) and none yet for manipulation. The Preparedness Framework stays the main policy."],
+        ["new", "public-reporting", "Decides at least every six months whether to update the safety reports of its most capable models."],
+        ["new", "change-process", "Material changes to the governance framework go to a board committee for oversight, with a public change log within 30 days."] ] },
       { v: "2", date: "2025-04-15", url: "https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf", changes: [
         ["weaker", "risk-coverage", "Dropped persuasion from the framework; moved nuclear and radiological risks to research-only."],
         ["new", "risk-coverage", "Made AI self-improvement a tracked category; added five research categories, including sandbagging."],
@@ -326,6 +332,7 @@ RSP.labs = [
 
 /* Why each dimension exists, and when it was added to this framework. */
 RSP.frameworkLog = [
+  ["2026-12-11", "Added OpenAI's Frontier Governance Framework (May 2026), a companion to its Preparedness Framework, as a second source for OpenAI. Rescored 'Risks covered' from 2 to 3. Nothing in it went beyond an existing bar."],
   ["2026-12-05", "Added xAI (Frontier AI Framework, June 2026) and scored it on all 17 dimensions. None of its commitments went beyond an existing bar, so no dimension was added."],
   ["2026-12-05", "Rebuilt the framework on METR's five components, with 17 dimensions defined by the best current practice. Re-scored against Anthropic RSP 3.4, OpenAI Preparedness Framework 2, Google DeepMind FSF 3.1 and Meta MSSF 2.1."],
   ["2026-12-05", "Added 'If rivals race ahead' (Response) because Anthropic v3.0 and OpenAI v2 now write competitor behaviour into their rules."],

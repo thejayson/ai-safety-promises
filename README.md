@@ -38,7 +38,7 @@ python3 -m http.server 8000
 When a policy changes, follow "When a policy changes" in `docs/DESIGN.md`. Then check every quote against the source text:
 
 ```bash
-node tools/verify-quotes.js anthropic=anthropic.txt openai=openai.txt gdm=gdm.txt meta=meta.txt xai=xai.txt
+node tools/verify-quotes.js anthropic=anthropic.txt openai=openai.txt,openai-fgf.txt gdm=gdm.txt meta=meta.txt xai=xai.txt
 ```
 
-> Status: **draft**. Policy versions were checked on 5 Dec 2026 and all 73 quotes verify, but the scores still need an independent second review.
+> Status: **draft**. Policy versions were checked on 11 Dec 2026 and all 73 quotes verify, but the scores still need an independent second review.
