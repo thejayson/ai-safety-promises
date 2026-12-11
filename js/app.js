@@ -174,10 +174,11 @@ function journey(id, phase) {
 
 /* ---------- comparison detail ---------- */
 function detail(l, dimId) {
-  const d = dimById[dimId], [n, t, q] = cell(l, dimId), lead = leaders(dimId);
+  const d = dimById[dimId], [n, t, q, from] = cell(l, dimId), lead = leaders(dimId);
+  const src = from || { doc: `${l.policy} ${ver(l.version)}`, url: l.url };
   const ch = allChanges().filter(c => c.lab.id === l.id && c.dim === dimId);
   return `<div class="det"><h3>${l.name}: ${d.short}</h3>${chip(n)}<p>${fmt(t)}</p>
-    ${q ? `<blockquote>“${esc(q)}”<cite>${l.policy} ${esc(ver(l.version))} · <a href="${esc(l.url)}" rel="noopener">source</a></cite></blockquote>` : `<p class="small"><a href="${esc(l.url)}" rel="noopener">Read the source: ${l.policy} ${esc(ver(l.version))}</a></p>`}
+    ${q ? `<blockquote>“${esc(q)}”<cite>${esc(src.doc)} · <a href="${esc(src.url)}" rel="noopener">source</a></cite></blockquote>` : `<p class="small"><a href="${esc(l.url)}" rel="noopener">Read the source: ${l.policy} ${esc(ver(l.version))}</a></p>`}
     <p class="small"><b>The bar</b> (${lead.map(x => x.name).join(", ") || "none yet"}): ${esc(d.bar)}</p>
     ${ch.length ? `<p class="small"><b>History:</b></p><ul class="chgs">${ch.map(changeRow).join("")}</ul>` : ""}
     <p class="small"><a href="#dim-${d.id}">Every lab on this question</a> · <a href="#lab-${l.id}">All of ${l.name}'s policy</a> · <a href="#feedback?type=wrong-score&lab=${l.id}&dim=${d.id}">Flag a problem with this score</a></p></div>`;
@@ -207,7 +208,7 @@ function home() {
   </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap two">
-    <section><h2>The landscape at a glance</h2><p class="muted">17 questions in METR's five parts of a good policy. Each lab is measured against the best practice found in any of the ${D.labs.length}.</p>
+    <section><h2>The landscape at a glance</h2><p class="muted">${D.dimensions.length} questions in METR's five parts of a good policy. Each lab is measured against the best practice found in any of the ${D.labs.length}.</p>
       ${snapshot()}<p class="small"><a href="#framework">Open the full comparison</a></p></section>
     <section><h2>Policies keep changing</h2><p class="muted">The latest changes, tagged by whether they made a policy stronger or weaker.</p>
       <ul class="chgs">${allChanges().slice(0, 6).map(changeRow).join("")}</ul><p class="small"><a href="#changes">See every version</a></p></section>
@@ -286,7 +287,7 @@ function framework() {
   };
   const showDim = id => {
     const d = dimById[id], lead = leaders(id);
-    det.innerHTML = `<h3>${d.short}</h3><p class="q">${d.q}</p><p><b>The bar:</b> ${esc(d.bar)}</p><p class="small muted">Set by ${lead.map(l => l.name).join(" and ") || "no lab yet"}. Why this question exists: ${esc(d.origin)}</p>
+    det.innerHTML = `<h3>${d.short}</h3><p class="q">${d.q}</p><p><b>The bar:</b> ${esc(d.bar)}</p><p class="small muted">Set by ${new Intl.ListFormat("en").format(lead.map(l => l.name)) || "no lab yet"}. Why this question exists: ${esc(d.origin)}</p>
       <div class="cmp">${D.labs.map(l => `<div class="cr" style="grid-template-columns:minmax(0,1fr) auto"><b>${l.name}</b>${chip(cell(l, id)[0])}</div>`).join("")}</div><p class="small"><a href="#dim-${id}">Read every lab's commitment</a></p>`;
     sel = null; render();
   };
@@ -305,11 +306,11 @@ function dim(id) {
   app.innerHTML = `<section class="band"><div class="wrap">
     <p class="small"><a href="#framework">Comparison</a> / ${c.name}</p>
     <h1>${d.q}</h1>
-    <div class="barbox"><b>The bar</b><p>${esc(d.bar)}</p><p class="small">Set by ${lead.map(l => l.name).join(" and ") || "no lab yet"}. ${esc(d.origin)}</p></div>
+    <div class="barbox"><b>The bar</b><p>${esc(d.bar)}</p><p class="small">Set by ${new Intl.ListFormat("en").format(lead.map(l => l.name)) || "no lab yet"}. ${esc(d.origin)}</p></div>
     <p class="small muted">Part of METR's "${c.name}" component: "${esc(c.q)}"</p>
-    <div class="dims">${D.labs.map(l => { const [n, t, q] = cell(l, id); return `<div class="dim">
+    <div class="dims">${D.labs.map(l => { const [n, t, q, from] = cell(l, id); return `<div class="dim">
       <div><b><a href="#lab-${l.id}">${l.name}</a></b><div class="dq">${l.policy} ${esc(ver(l.version))}</div></div><div>${chip(n)}</div>
-      <div><p style="margin:0">${fmt(t)}</p>${q ? `<blockquote>“${esc(q)}”<cite><a href="${esc(l.url)}" rel="noopener">Source</a></cite></blockquote>` : ""}</div></div>`; }).join("")}</div>
+      <div><p style="margin:0">${fmt(t)}</p>${q ? `<blockquote>“${esc(q)}”<cite><a href="${esc((from || l).url)}" rel="noopener">Source${from ? ": " + esc(from.doc) : ""}</a></cite></blockquote>` : ""}</div></div>`; }).join("")}</div>
     ${ch.length ? `<h2 style="margin-top:32px">How this has changed over time</h2><ul class="chgs">${ch.map(changeRow).join("")}</ul>` : ""}
     <p class="small" style="margin-top:20px">Think a score here is wrong? <a href="#feedback?type=wrong-score&dim=${id}">Flag it</a> and show us where the policy says otherwise.</p>
     <p class="row small" style="margin-top:16px">${D.dimensions.filter(x => x.id !== id).map(x => `<a href="#dim-${x.id}">${x.short}</a>`).join("")}</p>

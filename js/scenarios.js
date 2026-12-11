@@ -156,7 +156,7 @@ RSP.scenarios = [
       { type: "compare", q: "Do the policies cover powerful AI used inside the lab?", dim: "internal-use",
         rows: {
           anthropic: "Yes: Risk Reports must cover internal models that could pose misalignment or AI R&D risks, with an extra public analysis within 30 days of finding one.",
-          openai: "Partly: AI self-improvement is tracked, and Critical models need safeguards during development. Sandbagging is a research category.",
+          openai: "Partly: AI self-improvement is tracked, and Critical models need safeguards during development. Sandbagging is a research category. A 2026 companion document adds loss-of-control tiers, still mostly exploratory.",
           gdm: "Partly: high-risk internal use of AI-research-capable models needs a safety case, but misuse mitigations apply only to external release.",
           meta: "Partly: internal-use risk reports go to relevant authorities, and v2.1 adds containment requirements during training.",
           xai: "Barely: internal integration only triggers re-testing if it 'materially' raises risk. A 2025 promise to check for oversight evasion before internal rollout was dropped."

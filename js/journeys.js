@@ -141,12 +141,12 @@ RSP.journeys = [
         text: "{{harmful-manipulation|Harmful manipulation}} means AI shifting beliefs or behaviour in high-stakes situations, at a scale that causes severe harm.",
         example: "Not one misleading ad, but millions of personalised conversations nudging people the same way.",
         reflect: { q: "Should manipulation be treated like bioweapons in these policies?", options: [
-          ["Yes, it could be just as damaging", "Only Google DeepMind has a danger line for it (since 2025). xAI added it as a risk area in 2026, but with no line."],
-          ["No, it's better handled by other rules", "This is OpenAI's view: it moved persuasion out of its framework in 2025 and handles it through usage policies."],
+          ["Yes, it could be just as damaging", "Google DeepMind has had a danger line for it since 2025, and Anthropic's compliance framework added two levels for it in 2026. xAI and OpenAI list it as a risk area with no line."],
+          ["No, it's better handled by other rules", "This is close to OpenAI's view: it moved persuasion out of its main framework in 2025. Its 2026 governance document lists manipulation again, but says it's best handled by watching how models are used after release."],
           ["Hard to say", "It's harder to measure than weapons knowledge, which is one reason labs disagree."] ] } },
       { term: "threshold", title: "What isn't measured isn't covered",
         text: "A policy only triggers on risks it defines. If manipulation has no {{threshold|danger line}}, no amount of manipulative ability forces stronger protection under that policy.",
-        example: "OpenAI's 2023 framework tracked persuasion; its 2025 version does not.",
+        example: "OpenAI's 2023 framework tracked persuasion; its 2025 version does not. Its 2026 governance document names manipulation again, but with no danger levels.",
         reflect: { q: "What's the bigger problem?", options: [
           ["Risks left out entirely", "Check 'Risks covered' and the 'What changed' history: coverage has grown and shrunk over time."],
           ["Risks covered but vaguely", "Check 'Clear danger lines': a vague line is easy to argue your way past."] ] } },
