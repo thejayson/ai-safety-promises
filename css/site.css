@@ -146,6 +146,7 @@ table.m td.lab small{display:block;font-weight:400;font-size:13px;color:var(--mu
 .step.say p{font-size:18px;max-width:none}
 .box{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
 .box h3{font-size:16px;margin-bottom:12px}
+.box.latest{margin:20px 0 24px}.box.latest ul{margin:0 0 10px;padding-left:18px}.box.latest li{margin-bottom:8px}.box.latest li .small{display:block}
 .chat{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .chat .ct{font-size:13px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px}
 .msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}

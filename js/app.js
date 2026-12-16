@@ -341,6 +341,9 @@ function changes() {
   app.innerHTML = `<section class="band"><div class="wrap">
     <h1>What changed in each policy</h1>
     <p class="lede">Every version compared with the one before it. Each change is tagged with the question it affects and whether it made the policy stronger or weaker.</p>
+    <div class="box latest"><h3>Latest updates to this site</h3>
+      <ul>${D.frameworkLog.slice(0, 3).map(([d, t]) => `<li><span class="small muted">${fmtDate(d)}</span> ${esc(t)}</li>`).join("")}</ul>
+      <p class="small muted">The list further down is sorted by when each lab published its document, so a document we added recently can appear lower down. <a href="#about">Full change log</a></p></div>
     <div class="scroll"><table class="tally"><thead><tr><th scope="col">Lab</th><th scope="col">Versions</th>${Object.keys(DIR).map(d => `<th scope="col">${tag(d)}</th>`).join("")}</tr></thead>
       <tbody>${D.labs.map(l => `<tr><th scope="row"><a href="#lab-${l.id}">${l.name}</a></th><td>${(l.versions || []).length}</td>${Object.keys(DIR).map(d => `<td>${count(l.id, d)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <div class="filters row" style="margin-top:20px"><label for="fl" class="small"><b>Lab</b> <select id="fl"><option value="all">All labs</option>${D.labs.map(l => `<option value="${l.id}">${l.name}</option>`).join("")}</select></label>
